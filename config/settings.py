@@ -4,9 +4,8 @@ from dotenv import load_dotenv
 load_dotenv()
 
 
-# LLM
-OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
-BROWSERUSE_API_KEY = os.getenv("BROWSERUSE_API_KEY")
+# LLM (Anthropic)
+ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY")
 
 # Spotify
 SPOTIFY_CLIENT_ID = os.getenv("SPOTIFY_CLIENT_ID")

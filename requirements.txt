@@ -1,9 +1,8 @@
 # Browser automation for scraping
 browser-use>=1.0.0
 
-# LLM providers (pick one — gpt-4.1-mini recommended for cost)
-openai>=2.0.0
-# anthropic>=0.70.0  # uncomment if using Claude for browser-use
+# LLM provider (Anthropic Claude)
+anthropic>=0.76.0
 
 # Music APIs
 spotipy>=2.24.0

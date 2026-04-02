@@ -5,11 +5,10 @@ Fetches new releases and filters by user score >= configured minimum.
 """
 
 import asyncio
-import os
 from pydantic import BaseModel
 
 from browser_use import Agent, Browser
-from config.settings import AOTY_MIN_SCORE, OPENAI_API_KEY
+from config.settings import AOTY_MIN_SCORE, ANTHROPIC_API_KEY
 
 
 class AOTYAlbum(BaseModel):
@@ -26,14 +25,9 @@ class AOTYAlbumList(BaseModel):
 
 
 def _get_llm():
-    """Get the LLM for browser-use. Defaults to gpt-4.1-mini."""
-    if os.getenv("BROWSERUSE_API_KEY"):
-        from browser_use.llm import ChatBrowserUse
-        return ChatBrowserUse()
-
-    from openai import OpenAI  # noqa: F401
-    from browser_use.llm import ChatOpenAI
-    return ChatOpenAI(model="gpt-4.1-mini", api_key=OPENAI_API_KEY)
+    """Get the LLM for browser-use. Uses Claude Sonnet via Anthropic."""
+    from browser_use.llm import ChatAnthropic
+    return ChatAnthropic(model="claude-sonnet-4-6", api_key=ANTHROPIC_API_KEY)
 
 
 async def fetch_new_releases(min_score: int = AOTY_MIN_SCORE) -> list[AOTYAlbum]:
